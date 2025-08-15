@@ -29,13 +29,13 @@ namespace adv_c_2
                 Console.Write($"Enter query {i + 1}: ");
                 int x = int.Parse(Console.ReadLine());
 
-                int count = 0;
+                int count1 = 0;
                 foreach (int num in arr)
                 {
                     if (num > x)
-                        count++;
+                        count1++;
                 }
-                Console.WriteLine(count);
+                Console.WriteLine(count1);
 
 
             }
@@ -191,6 +191,18 @@ namespace adv_c_2
                 }
             }
             Console.WriteLine("No sublist found");
+            #endregion
+
+            #region q11
+            Queue<int> queue5 = new Queue<int>(new[] { 1, 2, 3, 4, 5 });
+            Console.Write("Enter K: ");
+            int k = int.Parse(Console.ReadLine());
+            Stack<int> stack1 = new Stack<int>();
+            for (int i = 0; i < k; i++) stack.Push(queue.Dequeue());
+            while (stack.Count > 0) queue.Enqueue(stack.Pop());
+            int size = queue.Count;
+            for (int i = 0; i < size - k; i++) queue.Enqueue(queue.Dequeue());
+            Console.WriteLine("Modified Queue: " + string.Join(", ", queue));
             #endregion
         }
     } 
