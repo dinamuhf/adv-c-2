@@ -59,11 +59,36 @@ namespace adv_c_2
             }
 
             Console.WriteLine(isPalindrome ? "YES" : "NO");
+
+            #endregion
+
+            #region q3
+
+            Queue<int> queue = new Queue<int>();
+            queue.Enqueue(1);
+            queue.Enqueue(2);
+            queue.Enqueue(3);
+            queue.Enqueue(4);
+
+            Console.WriteLine("Original Queue: " + string.Join(", ", queue));
+
+            ReverseQueue(queue);
+
+            Console.WriteLine("Reversed Queue: " + string.Join(", ", queue));
         }
 
+        static void ReverseQueue(Queue<int> q1)
+        {
+            Stack<int> stack = new Stack<int>();
 
-    }
-    }
-        #endregion
+           
+            while (q1.Count > 0)
+                stack.Push(q1.Dequeue());
 
-       
+            while (stack.Count > 0)
+                q1.Enqueue(stack.Pop());
+        }
+    }
+    #endregion
+}
+  
