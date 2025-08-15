@@ -172,6 +172,26 @@ namespace adv_c_2
             var result = arr4.Intersect(arr2).SelectMany(x => Enumerable.Repeat(x, Math.Min(arr4.Count(a => a == x), arr2.Count(b => b == x)))).ToArray();
             Console.WriteLine("Intersection: " + string.Join(", ", result));
             #endregion
+
+            #region q10
+            List<int> list = new List<int> { 1, 2, 3, 7, 5 };
+            Console.Write("Enter target sum: ");
+            int target1 = int.Parse(Console.ReadLine());
+            for (int start = 0; start < list.Count; start++)
+            {
+                int sum = 0;
+                for (int end = start; end < list.Count; end++)
+                {
+                    sum += list[end];
+                    if (sum == target1)
+                    {
+                        Console.WriteLine("Sublist: " + string.Join(", ", list.Skip(start).Take(end - start + 1)));
+                        return;
+                    }
+                }
+            }
+            Console.WriteLine("No sublist found");
+            #endregion
         }
     } 
     }
