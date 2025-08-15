@@ -165,6 +165,13 @@ namespace adv_c_2
             }
             Console.WriteLine("Target was not found");
             #endregion
+
+            #region q9
+            int[] arr4 = { 1, 2, 3, 4, 4 };
+            int[] arr5 = { 10, 4, 4 };
+            var result = arr4.Intersect(arr2).SelectMany(x => Enumerable.Repeat(x, Math.Min(arr4.Count(a => a == x), arr2.Count(b => b == x)))).ToArray();
+            Console.WriteLine("Intersection: " + string.Join(", ", result));
+            #endregion
         }
     } 
     }
