@@ -130,10 +130,16 @@ namespace adv_c_2
             int[] arr3 = { 1, 2, 2, 3, 4, 4, 5 };
         int[] unique = arr3.Distinct().ToArray();
         Console.WriteLine("Without duplicates: " + string.Join(", ", unique));
-            
+
             #endregion
-    }
-       } 
+
+            #region q6
+            List<int> numbers = new List<int> { 1, 2, 3, 4, 5, 6, 7 };
+            numbers.RemoveAll(n => n % 2 != 0);
+            Console.WriteLine("Even numbers: " + string.Join(", ", numbers));
+            #endregion
+        }
+    } 
     }
 
 
