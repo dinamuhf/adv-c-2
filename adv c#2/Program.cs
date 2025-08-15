@@ -36,12 +36,12 @@ namespace adv_c_2
                 }
                 Console.WriteLine(count);
 
-           
+
             }
             #endregion
 
             #region q2
-               Console.Write("Enter size of array: ");
+            Console.Write("Enter size of array: ");
             int m = int.Parse(Console.ReadLine());
             int[] arr2 = new int[m];
             Console.WriteLine("Enter array elements:");
@@ -75,20 +75,53 @@ namespace adv_c_2
             ReverseQueue(queue);
 
             Console.WriteLine("Reversed Queue: " + string.Join(", ", queue));
+
+
+            static void ReverseQueue(Queue<int> q1)
+            {
+                Stack<int> stack = new Stack<int>();
+
+
+                while (q1.Count > 0)
+                    stack.Push(q1.Dequeue());
+
+                while (stack.Count > 0)
+                    q1.Enqueue(stack.Pop());
+            }
+
+            #endregion
+
+            #region q4
+
+            Console.WriteLine("Enter string: ");
+            string input = Console.ReadLine();
+
+            Console.WriteLine(IsBalanced(input) ? "Balanced" : "Not Balanced");
+
         }
-
-        static void ReverseQueue(Queue<int> q1)
+    static bool IsBalanced(string str)
         {
-            Stack<int> stack = new Stack<int>();
+            Stack<char> stack = new Stack<char>();
 
-           
-            while (q1.Count > 0)
-                stack.Push(q1.Dequeue());
+            foreach (char c in str)
+            {
+                if (c == '(' || c == '[' || c == '{')
+                    stack.Push(c);
+                else if (c == ')' || c == ']' || c == '}')
+                {
+                    if (stack.Count == 0) return false;
 
-            while (stack.Count > 0)
-                q1.Enqueue(stack.Pop());
+                    char open = stack.Pop();
+                    if ((c == ')' && open != '(') ||
+                        (c == ']' && open != '[') ||
+                        (c == '}' && open != '{'))
+                        return false;
+                }
+            }
+
+            return stack.Count == 0;
         }
     }
-    #endregion
 }
-  
+
+#endregion
