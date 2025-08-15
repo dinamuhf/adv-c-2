@@ -147,7 +147,24 @@ namespace adv_c_2
             queue2.Enqueue(5.28);
             Console.WriteLine("Queue: " + string.Join(", ", queue2));
             #endregion
-            
+
+            #region q8
+            Stack<int> stack = new Stack<int>();
+            for (int i2 = 1; i2 <= 10; i2 ++) stack.Push(i2);
+            Console.Write("Enter target number: ");
+            int target = int.Parse(Console.ReadLine());
+            int count = 0;
+            foreach (var item in stack)
+            {
+                count++;
+                if (item == target)
+                {
+                    Console.WriteLine($"Target was found successfully and the count = {count}");
+                    return;
+                }
+            }
+            Console.WriteLine("Target was not found");
+            #endregion
         }
     } 
     }
