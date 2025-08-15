@@ -1,43 +1,69 @@
-﻿namespace adv_c_2
+﻿using System;
+using System.Collections.Generic;
+
+namespace adv_c_2
 {
     internal class Program
     {
-        #region q1
-        class Q1
+        public static void Main()
         {
-            static void Main()
+
+            #region q1
+
+            Console.Write("Enter size of array: ");
+            int n = int.Parse(Console.ReadLine());
+
+            Console.Write("Enter number of queries: ");
+            int q = int.Parse(Console.ReadLine());
+
+
+            int[] arr = new int[n];
+            Console.WriteLine("Enter array elements:");
+            for (int i = 0; i < n; i++)
+                arr[i] = int.Parse(Console.ReadLine());
+
+
+            for (int i = 0; i < q; i++)
             {
-                
-                Console.Write("Enter size of array: ");
-                int n = int.Parse(Console.ReadLine());
+                Console.Write($"Enter query {i + 1}: ");
+                int x = int.Parse(Console.ReadLine());
 
-                Console.Write("Enter number of queries: ");
-                int q = int.Parse(Console.ReadLine());
-               
-              
-                int[] arr = new int[n];
-                Console.WriteLine("Enter array elements:");
-                for (int i = 0; i < n; i++)
-                    arr[i] = int.Parse(Console.ReadLine());
-
-              
-                for (int i = 0; i < q; i++)
+                int count = 0;
+                foreach (int num in arr)
                 {
-                    Console.Write($"Enter query {i + 1}: ");
-                    int x = int.Parse(Console.ReadLine());
+                    if (num > x)
+                        count++;
+                }
+                Console.WriteLine(count);
 
-                    int count = 0;
-                    foreach (int num in arr)
-                    {
-                        if (num > x)
-                            count++;
-                    }
-                    Console.WriteLine(count);
+           
+            }
+            #endregion
+
+            #region q2
+               Console.Write("Enter size of array: ");
+            int m = int.Parse(Console.ReadLine());
+            int[] arr2 = new int[m];
+            Console.WriteLine("Enter array elements:");
+            for (int i1 = 0; i1 < m; i1++)
+                arr2[i1] = int.Parse(Console.ReadLine());
+
+            bool isPalindrome = true;
+            for (int i1 = 0; i1 < m / 2; i1++)
+            {
+                if (arr2[i1] != arr2[m - 1 - i1])
+                {
+                    isPalindrome = false;
+                    break;
                 }
             }
+
+            Console.WriteLine(isPalindrome ? "YES" : "NO");
         }
 
-    }
-}
-#endregion 
 
+    }
+    }
+        #endregion
+
+       
