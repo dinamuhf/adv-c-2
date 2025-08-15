@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Xml;
 
 namespace adv_c_2
 {
@@ -98,30 +99,41 @@ namespace adv_c_2
 
             Console.WriteLine(IsBalanced(input) ? "Balanced" : "Not Balanced");
 
-        }
-    static bool IsBalanced(string str)
-        {
-            Stack<char> stack = new Stack<char>();
 
-            foreach (char c in str)
+            static bool IsBalanced(string str)
             {
-                if (c == '(' || c == '[' || c == '{')
-                    stack.Push(c);
-                else if (c == ')' || c == ']' || c == '}')
+                Stack<char> stack = new Stack<char>();
+
+                foreach (char c in str)
                 {
-                    if (stack.Count == 0) return false;
+                    if (c == '(' || c == '[' || c == '{')
+                        stack.Push(c);
+                    else if (c == ')' || c == ']' || c == '}')
+                    {
+                        if (stack.Count == 0) return false;
 
-                    char open = stack.Pop();
-                    if ((c == ')' && open != '(') ||
-                        (c == ']' && open != '[') ||
-                        (c == '}' && open != '{'))
-                        return false;
+                        char open = stack.Pop();
+                        if ((c == ')' && open != '(') ||
+                            (c == ']' && open != '[') ||
+                            (c == '}' && open != '{'))
+                            return false;
+                    }
                 }
+                return stack.Count == 0;
             }
+           
+        
+            #endregion
 
-            return stack.Count == 0;
-        }
+            #region   q5
+
+            int[] arr3 = { 1, 2, 2, 3, 4, 4, 5 };
+        int[] unique = arr3.Distinct().ToArray();
+        Console.WriteLine("Without duplicates: " + string.Join(", ", unique));
+            
+            #endregion
     }
-}
+       } 
+    }
 
-#endregion
+
