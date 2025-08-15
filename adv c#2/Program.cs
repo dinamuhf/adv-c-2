@@ -138,6 +138,16 @@ namespace adv_c_2
             numbers.RemoveAll(n => n % 2 != 0);
             Console.WriteLine("Even numbers: " + string.Join(", ", numbers));
             #endregion
+
+            
+            #region 7
+            Queue<object> queue2 = new Queue<object>();
+            queue2.Enqueue(1);
+            queue2.Enqueue("Apple");
+            queue2.Enqueue(5.28);
+            Console.WriteLine("Queue: " + string.Join(", ", queue2));
+            #endregion
+            
         }
     } 
     }
