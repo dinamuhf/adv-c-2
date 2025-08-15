@@ -13,7 +13,7 @@
 
                 Console.Write("Enter number of queries: ");
                 int q = int.Parse(Console.ReadLine());
-
+               
               
                 int[] arr = new int[n];
                 Console.WriteLine("Enter array elements:");
